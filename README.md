@@ -46,6 +46,7 @@ No install required — use it instantly in the browser via GitHub Pages, or run
 | **Export ZIP**    | Original source files + per-sprite split `.h` + `.png` preview + root `assets.h`                    |
 | **Save PNG**      | Per-sprite **PNG N×** (current zoom) and **PNG 1×** (native size) buttons on every sprite card      |
 | **Sprite Editor** | Open a dedicated editor in a new tab, draw with Pen/Eraser/Bucket/Picker, and export clean sprite headers |
+| **Canvas Composer** | Arrange sprites as layers on a fixed-size canvas and export a PNG or layout coordinates |
 | **Fonts**         | Parse and preview Adafruit GFX font files — glyph charmap + live text preview with colour picker    |
 | **Font subsetting** | Subset any loaded font to only the characters you need and download a ready-to-use `.h` file      |
 
@@ -142,6 +143,22 @@ The editor is designed for quick pixel-level touchups and header generation:
 
 ---
 
+## Canvas Composer
+
+Open **Canvas Composer** from the viewer or sprite editor. The composer has its own sprite library; load `.h` or `.c` files there using the drop zone or **click to browse**.
+
+1. Set the canvas width and height (1–512 pixels), or choose a size preset.
+2. Drag a sprite from the library onto the canvas. Each drop adds a layer on top of existing layers.
+3. Select and drag a layer on the canvas, or enter its **X** and **Y** coordinates in the Layers panel. The topmost layer is listed first; use **✕** to remove a layer or **Clear** to remove all layers.
+4. Use **Zoom**, **Grid**, **BG**, and **Coords** to adjust the preview.
+5. Click **Export PNG** to download the composition at the canvas's native pixel size. With **Transparent background (PNG)** selected, uncovered pixels are transparent; otherwise they use the selected solid background, or black when the preview uses the checkerboard.
+
+**Save Layout** downloads JSON containing the canvas dimensions and each layer's sprite name, position, and dimensions, in top-to-bottom order. It does not contain sprite pixel data and cannot be loaded back into the composer. The composer does not export a C header or reorder layers.
+
+The composer supports RGB565 arrays, Piskel-style ABGR32 arrays, and 1-bit bitmaps; 2-D animation arrays appear as individual frames. Its parser is separate from the viewer's and does not support every viewer format, including array sizes written as expressions such as `[64 * 64]`.
+
+---
+
 ## Project Structure
 
 ```
@@ -152,7 +169,10 @@ spriteanvil/
 │   ├── styles.css       # Main app styles
 │   ├── editor.html      # Standalone sprite editor UI
 │   ├── editor.js        # Standalone editor logic (draw, parse, export)
-│   └── editor.css       # Standalone editor styles
+│   ├── editor.css       # Standalone editor styles
+│   ├── composer.html    # Canvas composer UI
+│   ├── composer.js      # Composer library, layers, and export
+│   └── composer.css     # Composer styles
 ├── Dockerfile           # nginx:alpine serving web/
 ├── docker-compose.yml   # Port 8080
 └── examples/
