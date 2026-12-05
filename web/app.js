@@ -7,6 +7,28 @@ let fonts = [];
 let currentTab = 'sprites';
 const animState = new Map(); // baseName → intervalId
 
+async function loadVisitCount() {
+    const value = document.getElementById('visit-count-value');
+    value.textContent = 'Loading…';
+    try {
+        const response = await fetch(
+            'https://hitscounter.dev/api/hit?url=https%3A%2F%2Faschoelzhorn.github.io%2Fspriteanvil%2F&label=Total%20visits',
+            { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }
+        );
+        if (!response.ok) throw new Error(`Counter returned HTTP ${response.status}`);
+        const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const label = svg.documentElement.getAttribute('aria-label') || '';
+        const match = /^Total visits:\s*\d[\d,]*\s*\/\s*(\d[\d,]*)$/.exec(label);
+        if (!match) throw new Error('Counter returned an unexpected response');
+        value.textContent = match[1];
+    } catch (error) {
+        value.textContent = 'Unavailable';
+        console.error('Could not load total visits:', error);
+    }
+}
+
+loadVisitCount();
+
 function openEditorWithSprite(sprite, suggestedName = null) {
     const payload = {
         name: suggestedName || sprite.name,
@@ -633,6 +655,7 @@ function renderSprites() {
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     }
+
     renderFonts();
     updateTabCounts();
 }
@@ -1256,7 +1279,7 @@ function mkSubsetUI(font) {
             return g && (g.width > 0 || g.xAdvance > 0);
         });
         countLabel.textContent = `${active.length} glyph${active.length !== 1 ? 's' : ''} selected`;
-        countLabel.style.color = active.length > 0 ? '#7df' : '#f77';
+        countLabel.classList.toggle('empty', active.length === 0);
     }
     charsInput.addEventListener('input', updateCount);
     updateCount();

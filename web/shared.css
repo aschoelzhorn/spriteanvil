@@ -1,0 +1,219 @@
+:root {
+    --page-bg: #111722;
+    --surface: #1a2230;
+    --surface-alt: #202b3a;
+    --field-bg: #101722;
+    --text: #e7edf7;
+    --muted: #b0c1d5;
+    --heading: #9ac8ff;
+    --border: #3c5068;
+    --primary: #244e83;
+    --primary-hover: #3067a9;
+}
+html[data-theme="light"] {
+    --page-bg: #f3f6fa;
+    --surface: #fff;
+    --surface-alt: #e7eef6;
+    --field-bg: #fff;
+    --text: #17283e;
+    --muted: #415a75;
+    --heading: #174f87;
+    --border: #a9bacb;
+    --primary: #245a96;
+    --primary-hover: #174a80;
+}
+
+html[data-theme] body {
+    margin: 0;
+    padding: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font: 14px/1.4 Arial, sans-serif;
+}
+.app-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 8px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.app-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--heading);
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.app-brand img { display: block; }
+.app-nav, .app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.app-actions { margin-left: auto; }
+.app-nav a, .app-nav-current, .share-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.app-nav a:hover, .share-menu > summary:hover { background: var(--surface-alt); }
+.app-nav-current { background: var(--primary); color: #fff; font-weight: bold; }
+.app-header :focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
+.share-menu { position: relative; margin: 0; }
+.share-menu > summary { cursor: pointer; list-style: none; border: 1px solid var(--border); }
+html[data-theme] body .share-menu > summary { color: var(--text); }
+.share-menu > summary::-webkit-details-marker { display: none; }
+.share-menu > summary::after { content: "\25be"; margin-left: 6px; }
+.share-content {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: min(320px, calc(100vw - 32px));
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px #0005;
+}
+.social-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.social-links a {
+    display: inline-flex; align-items: stretch; overflow: hidden; border-radius: 3px;
+    color: #fff; font-size: 13px; font-weight: bold; text-decoration: none;
+}
+.social-links a:hover { filter: brightness(1.15); }
+.social-icon { display: flex; align-items: center; justify-content: center; width: 32px; min-height: 32px; background: #0003; }
+.social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+.social-letter { font-size: 19px; line-height: 1; }
+.social-name { display: flex; align-items: center; padding: 0 9px; }
+.social-facebook { background: #1877d2; }
+.social-x { background: #333; }
+.social-linkedin { background: #006a9c; }
+.social-reddit { background: #bd3500; }
+.social-whatsapp { background: #147d39; }
+.social-pinterest { background: #bd081c; }
+
+.page-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 14px 20px;
+}
+html[data-theme] .page-intro h1 { margin: 0; color: var(--heading); font-size: 20px; letter-spacing: 0; }
+.page-intro p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.viewer-content { padding: 0 20px 20px; }
+.editor-page .layout { padding: 0 20px 20px; }
+.viewer-page .toolbar { flex-wrap: wrap; }
+
+html[data-theme] .viewer-page .sprite-card,
+html[data-theme] .viewer-page .font-card,
+html[data-theme] .viewer-page .viewer-panel,
+html[data-theme] .editor-page .panel,
+html[data-theme] .composer-page .panel,
+html[data-theme] .composer-page .lib-item,
+html[data-theme] .composer-page .layer-item {
+    background: var(--surface);
+    border-color: var(--border);
+}
+html[data-theme] .editor-page .tools-bar,
+html[data-theme] .composer-page .canvas-toolbar { background: var(--surface-alt); border-color: var(--border); }
+html[data-theme] .composer-page .panel-header,
+html[data-theme] .editor-page h2,
+html[data-theme] .viewer-page .viewer-panel h2,
+html[data-theme] .viewer-page .section-header { color: var(--heading); }
+html[data-theme] .viewer-page pre#validation { background: var(--field-bg); border-color: var(--border); }
+html[data-theme] .composer-page .panel,
+html[data-theme] .composer-page .panel-footer { border-color: var(--border); }
+html[data-theme] .composer-page .panel-footer { background: var(--surface); }
+html[data-theme] .editor-page label,
+html[data-theme] .editor-page .tool-label,
+html[data-theme] .editor-page .status,
+html[data-theme] .composer-page .lib-item-dim,
+html[data-theme] .composer-page .empty-hint,
+html[data-theme] .composer-page .layer-xy,
+html[data-theme] .composer-page .export-alpha-label { color: var(--muted); }
+html[data-theme] .composer-page .lib-item-name,
+html[data-theme] .composer-page .layer-item-name { color: var(--text); }
+html[data-theme] .viewer-page #dropzone { color: var(--muted); border-color: var(--border); }
+html[data-theme] .viewer-page #dropzone:hover,
+html[data-theme] .viewer-page #dropzone.hover { color: var(--heading); border-color: var(--heading); }
+html[data-theme] .viewer-page .sprite-label { color: var(--heading); }
+html[data-theme] .viewer-page .sprite-label .dim,
+html[data-theme] .viewer-page .code-label,
+html[data-theme] .viewer-page .font-meta,
+html[data-theme] .viewer-page .font-meta b,
+html[data-theme] .viewer-page .font-editors-note,
+html[data-theme] .viewer-page .frame-num,
+html[data-theme] .viewer-page .mono-pickers,
+html[data-theme] .viewer-page .anim-fps-label,
+html[data-theme] .viewer-page .anim-fps-label span { color: var(--muted); }
+html[data-theme] .viewer-page .font-editors-note a { color: var(--heading); }
+html[data-theme] .composer-page .lib-dropzone,
+html[data-theme] .composer-page .lib-browse { color: var(--muted); border-color: var(--border); }
+html[data-theme] .composer-page #lib-browse-btn { color: var(--heading); }
+html[data-theme] .viewer-page textarea,
+html[data-theme] .viewer-page select,
+html[data-theme] .viewer-page .font-text-input,
+html[data-theme] .viewer-page .font-subset-chars,
+html[data-theme] .viewer-page .font-subset-name,
+html[data-theme] .editor-page input[type="text"],
+html[data-theme] .editor-page input[type="number"],
+html[data-theme] .editor-page select,
+html[data-theme] .editor-page textarea,
+html[data-theme] .composer-page .canvas-toolbar input[type="number"],
+html[data-theme] .composer-page .canvas-toolbar select,
+html[data-theme] .composer-page .layer-xy input[type="number"] {
+    background: var(--field-bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+html[data-theme] .viewer-page .toolbar > button,
+html[data-theme] .editor-page .row > button:not(.danger),
+html[data-theme] .editor-page .tools-row > button:not(.danger),
+html[data-theme] .composer-page .btn-export,
+html[data-theme] .composer-page .btn-save {
+    background: var(--primary);
+    color: #fff;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+    font: 13px Arial, sans-serif;
+    padding: 7px 12px;
+}
+html[data-theme] .viewer-page .toolbar > button:hover,
+html[data-theme] .editor-page .row > button:not(.danger):hover,
+html[data-theme] .editor-page .tools-row > button:not(.danger):hover,
+html[data-theme] .composer-page .btn-export:hover,
+html[data-theme] .composer-page .btn-save:hover { background: var(--primary-hover); }
+
+@media (max-width: 640px) {
+    .app-header { gap: 8px; padding: 8px 12px; }
+    .app-nav { order: 3; width: 100%; }
+    .share-menu { position: static; }
+    .share-content { right: 12px; top: calc(100% + 6px); }
+    .page-intro { padding: 12px; }
+    .viewer-content { padding: 0 12px 12px; }
+    .editor-page .layout { padding: 0 12px 12px; }
+    .composer-layout { padding: 0 12px 12px; }
+}
+@media (max-width: 900px) {
+    .editor-page .layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+    .composer-page { height: auto; min-height: 100vh; overflow: auto; }
+    .composer-layout { display: flex; flex-direction: column; overflow: visible; }
+    .composer-page .panel-body { max-height: 240px; overflow-y: auto; }
+    .composer-page .canvas-panel { min-height: 400px; }
+    .composer-page .canvas-area-wrap { min-height: 260px; justify-content: safe center; align-items: safe center; }
+}

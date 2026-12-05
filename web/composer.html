@@ -5,46 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SpriteAnvil &mdash; Canvas Composer</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="composer.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="shared.css">
 </head>
-<body>
+<body class="composer-page">
 
-<header class="composer-header">
-  <div class="site-logo">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="40" height="30" aria-hidden="true">
-      <polygon points="4,16 24,16 24,26 4,32" fill="#4a9eff" opacity="0.85"/>
-      <rect x="16" y="22" width="40" height="18" rx="3" fill="#4a9eff"/>
-      <rect x="16" y="22" width="40" height="6" rx="3" fill="#7bc8ff" opacity="0.6"/>
-      <rect x="20" y="40" width="32" height="6" rx="2" fill="#2a6abf"/>
-      <rect x="28" y="26" width="4" height="4" fill="#fff" opacity="0.15"/>
-      <rect x="34" y="26" width="4" height="4" fill="#fff" opacity="0.15"/>
-      <rect x="40" y="26" width="4" height="4" fill="#fff" opacity="0.15"/>
-      <rect x="28" y="32" width="4" height="4" fill="#fff" opacity="0.15"/>
-      <rect x="34" y="32" width="4" height="4" fill="#fff" opacity="0.15"/>
-      <rect x="40" y="32" width="4" height="4" fill="#fff" opacity="0.15"/>
-    </svg>
+<header class="app-header">
+  <a class="app-brand" href="https://github.com/aschoelzhorn/spriteanvil" target="_blank" rel="noopener">
+    <img src="favicon.svg" width="36" height="27" alt=""> <span>SpriteAnvil</span>
+  </a>
+  <nav class="app-nav" aria-label="App navigation">
+    <a href="index.html" target="_blank" rel="noopener">Viewer</a>
+    <a href="editor.html" target="_blank" rel="noopener">Editor</a>
+    <span class="app-nav-current" aria-current="page">Composer</span>
+  </nav>
+  <div class="app-actions">
+    <details class="share-menu">
+      <summary>Share</summary>
+      <div class="share-content"><noscript>Enable JavaScript to see the share links.</noscript></div>
+    </details>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span><span class="theme-toggle-label">Light mode</span></button>
   </div>
+</header>
+
+<div class="page-intro">
   <div>
     <h1>Canvas Composer</h1>
-    <p class="subtitle">Arrange RGB565 sprites on a fixed canvas &mdash; e.g. 64&times;64 LED panel</p>
+    <p>Arrange RGB565 sprites on a fixed canvas &mdash; e.g. 64&times;64 LED panel.</p>
   </div>
-  <nav class="header-nav" aria-label="App navigation">
-    <a href="index.html">&#8592; Viewer</a>
-    <a href="editor.html" target="_blank" rel="noopener">Sprite Editor</a>
-  </nav>
-</header>
+</div>
 
 <div class="composer-layout">
 
   <!-- ─── Library panel ─────────────────────────────────────────────────── -->
   <div class="panel">
-    <div class="panel-header">Sprite Library</div>
+    <h2 class="panel-header">Sprite Library</h2>
     <div class="panel-body">
 
       <div class="lib-dropzone" id="lib-dropzone">
-        <input type="file" id="lib-file-input" accept=".h,.c" multiple>
+        <input type="file" id="lib-file-input" accept=".h,.c" multiple hidden>
         Drop <b>.h</b> / <b>.c</b> files here<br>
-        <span style="font-size:10px;color:#445">or <button type="button" id="lib-browse-btn" style="background:none;border:none;color:#7bf;padding:0;font-size:inherit;cursor:pointer;text-decoration:underline;">click to browse</button></span>
+        <span class="lib-browse">or <button type="button" id="lib-browse-btn">click to browse</button></span>
       </div>
 
       <div id="lib-sprites"></div>
@@ -85,7 +88,7 @@
 
   <!-- ─── Layers panel ──────────────────────────────────────────────────── -->
   <div class="panel">
-    <div class="panel-header">Layers</div>
+    <h2 class="panel-header">Layers</h2>
     <div class="panel-body">
       <div id="layer-list"></div>
     </div>
@@ -107,5 +110,6 @@
 <div id="coord-tooltip" class="coord-tooltip" aria-hidden="true"></div>
 
 <script src="composer.js"></script>
+<script src="share.js"></script>
 </body>
 </html>

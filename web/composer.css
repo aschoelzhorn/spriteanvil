@@ -11,47 +11,12 @@ body {
     overflow: hidden;
 }
 
-/* ─── Header ──────────────────────────────────────────────────────────────── */
-.composer-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 9px 16px;
-    border-bottom: 1px solid #2a2a2a;
-    flex-shrink: 0;
-    background: #111;
-}
-.composer-header h1 {
-    margin: 0;
-    font-size: 1.25em;
-    color: #7bf;
-    letter-spacing: .02em;
-}
-.composer-header .subtitle {
-    margin: 2px 0 0;
-    font-size: 11px;
-    color: #556;
-}
-.header-nav {
-    margin-left: auto;
-    display: flex;
-    gap: 8px;
-}
-.header-nav a {
-    color: #7bf;
-    text-decoration: none;
-    font-size: 12px;
-    padding: 4px 12px;
-    border: 1px solid #2a4a6a;
-    border-radius: 4px;
-    transition: background .15s;
-}
-.header-nav a:hover { background: #1a3a5a; }
-
 /* ─── Three-panel layout ──────────────────────────────────────────────────── */
 .composer-layout {
     display: grid;
-    grid-template-columns: 230px 1fr 240px;
+    grid-template-columns: 230px minmax(0, 1fr) 240px;
+    gap: 14px;
+    padding: 0 20px 20px;
     flex: 1;
     overflow: hidden;
     min-height: 0;
@@ -62,26 +27,24 @@ body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-right: 1px solid #222;
+    min-width: 0;
+    border: 1px solid #2a3650;
+    border-radius: 8px;
 }
-.panel:last-child { border-right: none; border-left: 1px solid #222; }
 
 .panel-header {
-    padding: 7px 12px;
-    font-size: 11px;
+    margin: 0;
+    padding: 12px 12px 0;
+    font-size: 1rem;
     font-weight: bold;
     color: #7bf;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    border-bottom: 1px solid #222;
     flex-shrink: 0;
-    background: #141420;
 }
 .panel-body {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 10px;
+    padding: 12px;
 }
 .panel-footer {
     border-top: 1px solid #222;
@@ -105,6 +68,11 @@ body {
     line-height: 1.6;
 }
 .lib-dropzone.hover, .lib-dropzone:hover { border-color: #7bf; color: #7bf; }
+.lib-browse { font-size: 10px; color: #445; }
+#lib-browse-btn {
+    background: none; border: none; color: #7bf; padding: 0;
+    font-size: inherit; cursor: pointer; text-decoration: underline;
+}
 
 .lib-sprites {
     display: flex;
@@ -139,15 +107,15 @@ body {
 .lib-item-dim  { font-size: 10px; color: #556; }
 
 /* ─── Canvas panel ────────────────────────────────────────────────────────── */
-.canvas-panel { background: #0d0d0d; }
-
 .canvas-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    padding: 7px 12px;
-    border-bottom: 1px solid #222;
+    margin: 12px;
+    padding: 8px 10px;
+    border: 1px solid #222;
+    border-radius: 8px;
     font-size: 12px;
     flex-shrink: 0;
     background: #141420;
@@ -182,7 +150,7 @@ body {
 .canvas-toolbar select:hover { border-color: #7bf; }
 .toolbar-sep { width: 1px; background: #333; align-self: stretch; }
 
-.preset-btns { display: flex; gap: 3px; }
+.preset-btns { display: flex; flex-wrap: wrap; gap: 3px; }
 .preset-btn {
     background: #1e1e2e;
     border: 1px solid #335;
@@ -198,10 +166,14 @@ body {
     flex: 1;
     overflow: auto;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: safe center;
+    justify-content: safe center;
+    margin: 0 12px 12px;
     padding: 24px;
     min-height: 0;
+    background: #080b12;
+    border: 1px solid #2f3f5f;
+    border-radius: 8px;
 }
 .canvas-area-wrap canvas {
     display: block;
@@ -354,7 +326,7 @@ button:hover { background: #347; }
     cursor: pointer;
 }
 .export-alpha-label input { cursor: pointer; }
-.footer-btns { display: flex; gap: 6px; }
+.footer-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* ─── Misc ────────────────────────────────────────────────────────────────── */
 .empty-hint {

@@ -5,19 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SpriteAnvil Sprite Editor</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="shared.css">
 </head>
-<body>
-<header class="editor-header">
+<body class="editor-page">
+<header class="app-header">
+  <a class="app-brand" href="https://github.com/aschoelzhorn/spriteanvil" target="_blank" rel="noopener">
+    <img src="favicon.svg" width="36" height="27" alt=""> <span>SpriteAnvil</span>
+  </a>
+  <nav class="app-nav" aria-label="App navigation">
+    <a href="index.html" target="_blank" rel="noopener">Viewer</a>
+    <span class="app-nav-current" aria-current="page">Editor</span>
+    <a href="composer.html" target="_blank" rel="noopener">Composer</a>
+  </nav>
+  <div class="app-actions">
+    <details class="share-menu">
+      <summary>Share</summary>
+      <div class="share-content"><noscript>Enable JavaScript to see the share links.</noscript></div>
+    </details>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span><span class="theme-toggle-label">Light mode</span></button>
+  </div>
+</header>
+
+<div class="page-intro">
   <div>
     <h1>Sprite Editor</h1>
-    <p class="subtitle">Create or edit RGB565 sprites and export C headers</p>
+    <p>Create or edit RGB565 sprites and export C headers.</p>
   </div>
-  <nav style="margin-left:auto;display:flex;gap:8px;align-items:center;">
-    <a href="index.html" style="color:#7bf;text-decoration:none;font-size:12px;padding:4px 10px;border:1px solid #2a4a6a;border-radius:4px;">&#8592; Viewer</a>
-    <a href="composer.html" target="_blank" rel="noopener" style="color:#7bf;text-decoration:none;font-size:12px;padding:4px 10px;border:1px solid #2a4a6a;border-radius:4px;">Canvas Composer</a>
-  </nav>
-</header>
+</div>
 
 <main class="layout">
   <section class="panel controls-panel">
@@ -80,7 +97,7 @@
       </fieldset>
       <div class="tools-row">
         <label class="tool-label">Zoom
-          <input type="range" id="zoom" min="6" max="40" value="18"> <span id="zoom-val">18</span>&times;
+          <span class="zoom-control"><input type="range" id="zoom" min="6" max="40" value="18"> <span id="zoom-val">18</span>&times;</span>
         </label>
         <label class="checkline"><input type="checkbox" id="show-grid" checked> Grid</label>
         <label class="checkline"><input type="checkbox" id="show-coords"> Coords</label>
@@ -118,5 +135,6 @@
 <div id="coord-tooltip" class="coord-tooltip" aria-hidden="true"></div>
 
 <script src="editor.js"></script>
+<script src="share.js"></script>
 </body>
 </html>

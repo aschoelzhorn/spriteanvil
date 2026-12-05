@@ -8,40 +8,10 @@ body {
     padding: 18px;
 }
 
-.editor-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid #2a3650;
-    padding-bottom: 10px;
-}
-
 h1 {
     margin: 0;
     font-size: 1.5rem;
     color: #9ac8ff;
-}
-
-.subtitle {
-    margin: 4px 0 0;
-    color: #94a7c5;
-    font-size: 0.9rem;
-}
-
-.top-link {
-    color: #9ac8ff;
-    text-decoration: none;
-    border: 1px solid #3f557d;
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: 0.9rem;
-    white-space: nowrap;
-}
-
-.top-link:hover {
-    background: #1a2438;
 }
 
 .layout {
@@ -203,6 +173,7 @@ button.danger:hover {
     font-size: 0.78rem;
     color: #bdcae1;
 }
+.zoom-control { display: flex; align-items: center; gap: 4px; }
 
 .canvas-wrap {
     border: 1px solid #2f3f5f;
