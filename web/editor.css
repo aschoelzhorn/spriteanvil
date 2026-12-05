@@ -217,13 +217,13 @@ button.danger:hover {
 /* Ruler layout wrapping the editor canvas */
 .ruler-outer {
     display: inline-grid;
-    grid-template-columns: 20px auto;
-    grid-template-rows: 16px auto;
+    grid-template-columns: 28px auto;
+    grid-template-rows: 20px auto;
 }
 .ruler-corner {
     background: #0c1220;
-    width: 20px;
-    height: 16px;
+    width: 28px;
+    height: 20px;
 }
 #ruler-x, #ruler-y {
     display: block;

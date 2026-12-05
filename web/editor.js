@@ -139,12 +139,13 @@ function sync565FromPicker(hex) {
 
 // ─── Rulers ──────────────────────────────────────────────────────────────
 
-const RULER_W = 20;
-const RULER_H = 16;
+const RULER_W = 28;
+const RULER_H = 20;
+const RULER_FONT = '10px Arial, sans-serif';
 
 function rulerStep(z) {
     for (const n of [1, 2, 4, 5, 8, 10, 16, 20, 32, 64]) {
-        if (n * z >= 24) return n;
+        if (n * z >= 30) return n;
     }
     return 64;
 }
@@ -155,21 +156,24 @@ function drawRulerAxisX(ctx, count, z, step) {
     ctx.fillStyle = '#0c1220';
     ctx.fillRect(0, 0, ctx.canvas.width, RULER_H);
     ctx.lineWidth = 1;
-    ctx.font = '8px monospace';
-    ctx.textBaseline = 'top';
-    ctx.textAlign = 'left';
+    ctx.font = RULER_FONT;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
     for (let i = 0; i <= count; i++) {
         const px = i * z;
         const isMajor = i % step === 0;
         if (!isMajor && z < 4) continue;
-        ctx.strokeStyle = isMajor ? '#446688' : '#202840';
+        ctx.strokeStyle = isMajor ? '#5588aa' : '#202840';
         ctx.beginPath();
-        ctx.moveTo(px + 0.5, RULER_H - (isMajor ? 5 : 2));
+        ctx.moveTo(px + 0.5, RULER_H - (isMajor ? 6 : 3));
         ctx.lineTo(px + 0.5, RULER_H);
         ctx.stroke();
         if (isMajor && i < count) {
-            ctx.fillStyle = '#7799bb';
-            ctx.fillText(String(i), px + 2, 1);
+            const labelX = px + (step * z) / 2;
+            if (labelX < count * z) {
+                ctx.fillStyle = '#99bbdd';
+                ctx.fillText(String(i), labelX, RULER_H / 2 - 1);
+            }
         }
     }
 }
@@ -180,21 +184,24 @@ function drawRulerAxisY(ctx, count, z, step) {
     ctx.fillStyle = '#0c1220';
     ctx.fillRect(0, 0, RULER_W, ctx.canvas.height);
     ctx.lineWidth = 1;
-    ctx.font = '8px monospace';
-    ctx.textBaseline = 'top';
-    ctx.textAlign = 'right';
+    ctx.font = RULER_FONT;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
     for (let i = 0; i <= count; i++) {
         const py = i * z;
         const isMajor = i % step === 0;
         if (!isMajor && z < 4) continue;
-        ctx.strokeStyle = isMajor ? '#446688' : '#202840';
+        ctx.strokeStyle = isMajor ? '#5588aa' : '#202840';
         ctx.beginPath();
-        ctx.moveTo(RULER_W - (isMajor ? 5 : 2), py + 0.5);
+        ctx.moveTo(RULER_W - (isMajor ? 6 : 3), py + 0.5);
         ctx.lineTo(RULER_W, py + 0.5);
         ctx.stroke();
         if (isMajor && i < count) {
-            ctx.fillStyle = '#7799bb';
-            ctx.fillText(String(i), RULER_W - 7, py + 1);
+            const labelY = py + (step * z) / 2;
+            if (labelY < count * z) {
+                ctx.fillStyle = '#99bbdd';
+                ctx.fillText(String(i), RULER_W / 2, labelY);
+            }
         }
     }
 }
@@ -737,6 +744,7 @@ function bindEvents() {
 
     el.zoom.addEventListener('input', () => {
         state.zoom = clampInt(el.zoom.value, 6, 40);
+        document.getElementById('zoom-val').textContent = state.zoom;
         render();
     });
 

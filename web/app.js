@@ -104,6 +104,20 @@ function parseCode(code, filename, merge) {
         return null;
     };
 
+    // image2cpp emits separate const int dimensions, often after the pixel array.
+    const intDimensions = {};
+    for (const match of code.matchAll(/^[ \t]*const\s+int\s+(\w+)_(width|height)\s*=\s*(\d+)\s*;/gim)) {
+        const name = match[1].toLowerCase();
+        const dimension = match[2].toLowerCase() === 'width' ? 'w' : 'h';
+        (intDimensions[name] ||= {})[dimension] = +match[3];
+    }
+    const resolveDimensions = (name, singleFallback = false) => {
+        const defined = resolveDefines(name, singleFallback);
+        if (defined) return defined;
+        const dimensions = intDimensions[name.toLowerCase()];
+        return dimensions && dimensions.w !== undefined && dimensions.h !== undefined ? dimensions : null;
+    };
+
     // 3. 2-D frame arrays: support uint16_t, unsigned short, and uint32_t
     const handled2D = new Set();
     const re2D = /const\s+(unsigned\s+short|uint16_t|uint32_t)\s+(\w+)\s*\[\s*\d*\s*\]\s*\[(\d+)\][^;=]*=\s*\{/g;
@@ -114,7 +128,7 @@ function parseCode(code, filename, merge) {
         const framePixels = +m2D[3];
         const body = extractBracedContent(code, m2D.index + m2D[0].length - 1);
         if (!body) continue;
-        const se = sizes[name.toLowerCase()] || resolveDefines(name);
+        const se = sizes[name.toLowerCase()] || resolveDimensions(name);
         const fw = se ? se.w : Math.round(Math.sqrt(framePixels));
         const fh = se ? se.h : Math.round(framePixels / Math.max(1, fw));
         [...body.matchAll(/\{([^}]*)\}/g)].forEach((fm, i) => {
@@ -149,7 +163,7 @@ function parseCode(code, filename, merge) {
 
     // 4. 1-D arrays  const unsigned short/uint16_t/uint32_t NAME[N] or NAME[] PROGMEM? = {…}
     //    [^=\[] after ] blocks matching 2-D [][N] patterns
-    const re1D = /const\s+((unsigned\s+short)|(uint16_t)|(uint32_t))\s+(\w+)\s*\[[\s\d]*\]([^=\[]*)=\s*\{([\s\S]*?)\}/g;
+    const re1D = /const\s+((unsigned\s+short)|(uint16_t)|(uint32_t))\s+(\w+)\s*\[[^\]]*\]([^=\[]*)=\s*\{([\s\S]*?)\}/g;
     for (const m of code.matchAll(re1D)) {
         let origType = m[2] ? 'unsigned short' : (m[3] ? 'uint16_t' : (m[4] ? 'uint32_t' : ''));
         const name = m[5];
@@ -175,7 +189,7 @@ function parseCode(code, filename, merge) {
             origType = 'uint16_t'; // treat as RGB565 for downstream
         }
         if (!data.length) continue;
-        const se = sizes[name.toLowerCase()] || resolveDefines(name);
+        const se = sizes[name.toLowerCase()] || resolveDimensions(name);
         const w = se ? se.w : Math.round(Math.sqrt(data.length));
         const h = se ? se.h : Math.round(data.length / Math.max(1, w));
         sprites.push({
@@ -202,7 +216,7 @@ function parseCode(code, filename, merge) {
             return null;
         }).filter(v => v !== null);
         if (!bytes.length) continue;
-        const sd = sizes[name.toLowerCase()] || resolveDefines(name, true);
+        const sd = sizes[name.toLowerCase()] || resolveDimensions(name, true);
         if (!sd) continue;                              // can't unpack without explicit W/H
         const { w, h } = sd;
         const bytesPerRow = Math.ceil(w / 8);
@@ -220,6 +234,62 @@ function parseCode(code, filename, merge) {
         };
         recolorMono(monoSprite);
         sprites.push(monoSprite);
+    }
+
+    // ─── 4.6. namespace { xres/yres/pixels[] } format (RGB888 / RGBA8888 / grayscale)
+    //          Namespace names may start with digits (e.g. hash-based names), which is
+    //          invalid C++ but still parseable here.
+    for (const nsM of code.matchAll(/namespace\s+(\S+)\s*\{/g)) {
+        const nsName = nsM[1];
+        const nsBody = extractBracedContent(code, nsM.index + nsM[0].length - 1);
+        if (!nsBody) continue;
+
+        const xresM = nsBody.match(/const\s+unsigned\s+int\s+xres\s*=\s*(\d+)/);
+        const yresM = nsBody.match(/const\s+unsigned\s+int\s+yres\s*=\s*(\d+)/);
+        if (!xresM || !yresM) continue;
+
+        const w = +xresM[1], h = +yresM[1];
+
+        const headM = nsBody.match(/const\s+unsigned\s+char\s+pixels\s*\[\s*\]\s*=\s*\{/);
+        if (!headM) continue;
+        const pixBody = extractBracedContent(nsBody, headM.index + headM[0].length - 1);
+        if (!pixBody) continue;
+
+        const bytes = pixBody.split(',').map(v => {
+            v = v.trim();
+            return /^\d+$/.test(v) ? +v : null;
+        }).filter(v => v !== null);
+        if (!bytes.length) continue;
+
+        // Sanitize namespace name: namespace names starting with digits are invalid C++
+        // but we still load them; prefix with _ so the sprite name is a valid identifier.
+        const rawName = nsName.replace(/[^a-zA-Z0-9_]/g, '_');
+        const spriteName = /^\d/.test(rawName) ? '_' + rawName : rawName;
+
+        let data;
+        if (bytes.length === w * h * 3) {
+            // RGB888 → RGB565
+            data = [];
+            for (let i = 0; i < bytes.length; i += 3)
+                data.push(((bytes[i] >> 3) << 11) | ((bytes[i + 1] >> 2) << 5) | (bytes[i + 2] >> 3));
+        } else if (bytes.length === w * h * 4) {
+            // RGBA8888 → RGB565
+            data = [];
+            for (let i = 0; i < bytes.length; i += 4)
+                data.push(bytes[i + 3] === 0 ? 0xFEFE :
+                    ((bytes[i] >> 3) << 11) | ((bytes[i + 1] >> 2) << 5) | ((bytes[i + 2]) >> 3));
+        } else if (bytes.length === w * h) {
+            // Grayscale → RGB565
+            data = bytes.map(v => ((v >> 3) << 11) | ((v >> 2) << 5) | (v >> 3));
+        } else {
+            continue; // unrecognised byte layout, skip
+        }
+
+        sprites.push({
+            name: spriteName, data, width: w, height: h, isFrame: false,
+            sizeExplicit: true, origType: 'unsigned char', useProgmem: false,
+            origSizeDecl: null
+        });
     }
 
     // ─── 5. GFX font bitmaps: const uint8_t NAMEBitmaps[] PROGMEM = { … };

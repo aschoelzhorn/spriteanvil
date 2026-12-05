@@ -116,7 +116,8 @@ The parser determines width × height using the first matching strategy:
 
 1. **`_SIZE` byte array** — `const byte MY_SPRITE_SIZE[2] = {w, h};`
 2. **`#define` macros** — `#define NAME_width W` / `#define NAME_height H`, matched by prefix (longest first)
-3. **Square fallback** — `sqrt(pixel_count)` (a ⚠️ warning is shown in the validation panel)
+3. **image2cpp dimensions** — `const int NAME_width = W;` and `const int NAME_height = H;`, matched by array name
+4. **Square fallback** — `sqrt(pixel_count)` (a ⚠️ warning is shown in the validation panel)
 
 ### Transparent pixels
 
